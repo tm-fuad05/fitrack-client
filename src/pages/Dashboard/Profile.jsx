@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useAuth from "../../hooks/useAuth";
 import { Dialog, DialogHeader, DialogBody } from "@material-tailwind/react";
-import { useGetUserByEmail, useUpdateUser } from "../../hooks/useUser";
+import { useGetMyUserData, useUpdateUser } from "../../hooks/useUser";
 import { Helmet } from "react-helmet-async";
 import Loader from "../../components/Shared/Loader";
 import {
@@ -41,7 +41,7 @@ const Profile = () => {
     setPhotoPreview(user?.photoURL);
   };
 
-  const { data: currentUser, isPending } = useGetUserByEmail(user?.email);
+  const { data: currentUser, isPending } = useGetMyUserData();
   console.log(currentUser);
   const updateMutation = useUpdateUser();
   const uploadMutation = useUploadImage();

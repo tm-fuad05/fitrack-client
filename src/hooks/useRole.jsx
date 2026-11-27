@@ -1,27 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuth from "./useAuth";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAxiosSecure } from "./useAxios";
 import Swal from "sweetalert2";
+import { useGetMyUserData } from "./useUser";
 
 export const useCheckRole = () => {
-  const { user } = useAuth();
-  const axiosSecure = useAxiosSecure();
-
-  const { data: role, isLoading } = useQuery({
-    queryKey: ["role", user?.email],
-    queryFn: async () => {
-      const res = await axiosSecure.get(
-        `/users/check-user-role?email=${user?.email}`,
-      );
-      return res.data.data;
-    },
-    enabled: !!user?.email,
-  });
-
+  const { data } = useGetMyUserData();
+  const role = data?.role;
   const isAdmin = role === "ADMIN";
   const isTrainer = role === "TRAINER";
-
-  return { isAdmin, isTrainer, role, isLoading };
+  return { isAdmin, isTrainer, role };
 };
 
 export const useChangeRole = () => {

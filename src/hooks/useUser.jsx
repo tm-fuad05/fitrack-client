@@ -1,6 +1,7 @@
 import Swal from "sweetalert2";
-import { useAxiosPublic, useAxiosSecure } from "./useAxios";
+import { useAxiosSecure } from "./useAxios";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useAuth from "./useAuth";
 
 export function useGetAllUsers() {
   const axiosSecure = useAxiosSecure();
@@ -20,25 +21,26 @@ export function useGetAllUsers() {
   return { data, refetch, isLoading };
 }
 
-export function useGetUserByEmail(email = "") {
-  const axiosPublic = useAxiosPublic();
-
+export function useGetMyUserData() {
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
   const {
     data,
     refetch,
     isLoading: isPending,
   } = useQuery({
-    queryKey: ["user", "by-email", email],
+    queryKey: ["user", "me"],
     queryFn: async () => {
       try {
-        const { data } = await axiosPublic.get(`/users/me?email=${email}`);
+        const { data } = await axiosSecure.get("/users/me");
         return data.data;
       } catch (error) {
         console.error(error?.response?.data?.message || error?.message);
       }
     },
+    enabled: !!user?.email,
   });
-
+  console.log(data);
   return { data, refetch, isLoading: isPending };
 }
 
