@@ -7,7 +7,7 @@ import { CgGym, CgProfile } from "react-icons/cg";
 import { RiMenuFill, RiMoneyDollarCircleLine } from "react-icons/ri";
 import { MdClass, MdDarkMode, MdForum, MdLightMode } from "react-icons/md";
 import { SiGooglecampaignmanager360, SiGoogleclassroom } from "react-icons/si";
-import { FaBookmark, FaHouse, FaRegCircleUser } from "react-icons/fa6";
+import { FaBookmark, FaH, FaHouse, FaRegCircleUser } from "react-icons/fa6";
 import { IoMdClose } from "react-icons/io";
 import { BsActivity } from "react-icons/bs";
 import { SlEnvolopeLetter } from "react-icons/sl";
@@ -19,7 +19,7 @@ import { useCheckRole } from "../../hooks/useRole";
 
 const Dashboard = () => {
   const { signOutUser } = useAuth();
-  const { isAdmin, isTrainer } = useCheckRole();
+  const { isAdmin, isTrainer, role } = useCheckRole();
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
@@ -48,136 +48,97 @@ const Dashboard = () => {
         : "text-slate-800 dark:text-gray-300 hover:bg-slate-200/80 dark:hover:bg-white/5 hover:translate-x-1"
     }`;
 
+  const DASHBOARD_NAVLINKS = [
+    {
+      label: "Profile",
+      href: "/dashboard/my-profile",
+      icon: CgProfile,
+      allowedRoles: ["ADMIN", "TRAINER", "MEMBER"],
+    },
+    {
+      label: "Balance",
+      href: "/dashboard/balance",
+      icon: RiMoneyDollarCircleLine,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Newsletter",
+      href: "/dashboard/newsletter",
+      icon: LuLetterText,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Applicants",
+      href: "/dashboard/applied-trainers",
+      icon: SlEnvolopeLetter,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Trainers",
+      href: "/dashboard/trainers",
+      icon: CgGym,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Manage Slot",
+      href: "/dashboard/manage-slot",
+      icon: SiGooglecampaignmanager360,
+      allowedRoles: ["TRAINER"],
+    },
+    {
+      label: "Add Forum",
+      href: "/dashboard/add-forum",
+      icon: MdForum,
+      allowedRoles: ["ADMIN", "TRAINER"],
+    },
+    {
+      label: "Add Class",
+      href: "/dashboard/add-class",
+      icon: SiGoogleclassroom,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Manage Users",
+      href: "/dashboard/manage-users",
+      icon: FaRegCircleUser,
+      allowedRoles: ["ADMIN"],
+    },
+    {
+      label: "Activity Log",
+      href: "/dashboard/activity-log",
+      icon: BsActivity,
+      allowedRoles: ["MEMBER"],
+    },
+    {
+      label: "Booked Trainers",
+      href: "/dashboard/booked-trainers",
+      icon: FaBookmark,
+      allowedRoles: ["MEMBER"],
+    },
+  ];
+
+  const FILTERED_NAVLINKS = DASHBOARD_NAVLINKS.filter((nav) =>
+    nav.allowedRoles.includes(role),
+  );
+
   const navMenu = (
     <nav id="dashboard-nav" className="w-full space-y-1.5">
-      {isAdmin ? (
-        <>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/my-profile"
-          >
-            <CgProfile className="text-xl shrink-0" /> Profile
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/balance"
-          >
-            <RiMoneyDollarCircleLine className="text-xl shrink-0" /> Balance
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/newsletter"
-          >
-            <LuLetterText className="text-xl shrink-0" /> Newsletter
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/applied-trainers"
-          >
-            <SlEnvolopeLetter className="text-xl shrink-0" /> Applicants{" "}
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/trainers"
-          >
-            <CgGym className="text-xl shrink-0" /> Trainers
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/add-forum"
-          >
-            <MdClass className="text-xl shrink-0" /> Add Forum
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/add-class"
-          >
-            <SiGoogleclassroom className="text-xl shrink-0" /> Add Class
-          </NavLink>
-
-          <div className="my-4 border-b border-gray-300 dark:border-white/10" />
-
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/manage-users"
-          >
-            <FaRegCircleUser className="text-xl shrink-0" /> Manage Users
-          </NavLink>
-          <NavLink onClick={handleLinkClick} className={navLinkStyling} to="/">
-            <FaHouse className="text-xl shrink-0" /> Home
-          </NavLink>
-        </>
-      ) : isTrainer ? (
-        <>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/my-profile"
-          >
-            <CgProfile className="text-xl shrink-0" /> Profile
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/manage-slot"
-          >
-            <SiGooglecampaignmanager360 className="text-xl shrink-0" /> Manage
-            Slot
-          </NavLink>
-
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/add-forum"
-          >
-            <MdForum className="text-xl shrink-0" /> Add Forum
-          </NavLink>
-
-          <div className="my-4 border-b border-gray-300 dark:border-white/10" />
-
-          <NavLink onClick={handleLinkClick} className={navLinkStyling} to="/">
-            <FaHouse className="text-xl shrink-0" /> Home
-          </NavLink>
-        </>
-      ) : (
-        <>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/my-profile"
-          >
-            <CgProfile className="text-xl shrink-0" /> Profile
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/activity-log"
-          >
-            <BsActivity className="text-xl shrink-0" /> Activity Log
-          </NavLink>
-          <NavLink
-            onClick={handleLinkClick}
-            className={navLinkStyling}
-            to="/dashboard/booked-trainers"
-          >
-            <FaBookmark className="text-xl shrink-0" /> Booked Trainers
-          </NavLink>
-
-          <div className="my-4 border-b border-gray-300 dark:border-white/10" />
-
-          <NavLink onClick={handleLinkClick} className={navLinkStyling} to="/">
-            <FaHouse className="text-xl shrink-0" /> Home
-          </NavLink>
-        </>
-      )}
+      {FILTERED_NAVLINKS.map(({ label, href, icon: Icon }) => (
+        <NavLink
+          key={href}
+          onClick={handleLinkClick}
+          className={navLinkStyling}
+          to={href}
+        >
+          <Icon className="text-lg" />
+          {label}
+        </NavLink>
+      ))}
+      <div className="border-t border-gray-200 dark:border-white/10" />
+      <NavLink onClick={handleLinkClick} className={navLinkStyling} to="/">
+        <FaHouse className="text-lg" />
+        Home
+      </NavLink>
     </nav>
   );
 

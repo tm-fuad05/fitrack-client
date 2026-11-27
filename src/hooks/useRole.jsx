@@ -21,7 +21,7 @@ export const useCheckRole = () => {
   const isAdmin = role === "ADMIN";
   const isTrainer = role === "TRAINER";
 
-  return { isAdmin, isTrainer, isLoading };
+  return { isAdmin, isTrainer, role, isLoading };
 };
 
 export const useChangeRole = () => {
